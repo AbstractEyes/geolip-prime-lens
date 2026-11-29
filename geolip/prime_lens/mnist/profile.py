@@ -365,6 +365,19 @@ def _peak_bytes(process):
     return int(max(memory.rss, getattr(memory, "peak_wset", 0)))
 
 
+def _drain_pipe(connection, report):
+    """Retain every complete queued message; closed Windows pipes are normal EOF."""
+    while True:
+        try:
+            if not connection.poll():
+                return True
+            key, value = connection.recv()
+        except (EOFError, OSError):
+            # Windows may raise BrokenPipeError(109) in poll(), not recv().
+            return False
+        report[key] = value
+
+
 def run_profile(out, source):
     """Write profile.json and cprofile.txt; return the full scalar-only report.
 
@@ -404,31 +417,36 @@ def run_profile(out, source):
             "representation comparison, not a trained optimizer baseline.",
         ],
     }
-    context = mp.get_context("spawn")
-    receive, transmit = context.Pipe(duplex=False)
-    process = context.Process(target=_worker, args=(transmit, deadline - 1),
-                              name="prime-lens-synthetic-profile")
+    receive = transmit = process = None
     peak = 0
     status, reason = "incomplete", ""
     try:
+        context = mp.get_context("spawn")
+        receive, transmit = context.Pipe(duplex=False)
+        process = context.Process(target=_worker, args=(transmit, deadline - 1),
+                                  name="prime-lens-synthetic-profile")
         process.start()
         transmit.close()
         monitored = psutil.Process(process.pid)
         while True:
-            while receive.poll():
-                try:
-                    key, value = receive.recv()
-                except EOFError:
-                    break
-                report[key] = value
+            pipe_open = _drain_pipe(receive, report)
+            if not pipe_open:
+                report["pipe_closed"] = True
             if report.get("worker_complete"):
                 status = "complete"
                 break
             if report.get("worker_error"):
                 status, reason = "failed", report["worker_error"]["type"]
                 break
-            if not process.is_alive():
-                status, reason = "failed", "profiling child exited before completion"
+            if not pipe_open or not process.is_alive():
+                # A final drain closes the exit-versus-poll race.
+                _drain_pipe(receive, report)
+                if report.get("worker_complete"):
+                    status = "complete"
+                elif report.get("worker_error"):
+                    status, reason = "failed", report["worker_error"]["type"]
+                else:
+                    status, reason = "failed", "profiling child closed before completion"
                 break
             try:
                 peak = max(peak, _peak_bytes(monitored))
@@ -441,24 +459,47 @@ def run_profile(out, source):
                 status, reason = "resource_stop", "120-second profile wall deadline"
                 break
             time.sleep(0.02)
+    except BaseException as exc:
+        status, reason = "failed", type(exc).__name__
+        report["controller_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        if not isinstance(exc, Exception):
+            raise
     finally:
-        if process.is_alive():
-            if status == "complete":
+        try:
+            if receive is not None:
+                _drain_pipe(receive, report)
+            if process is not None and process.is_alive():
+                if status == "complete":
+                    process.join(timeout=0.1)
+                if process.is_alive():
+                    process.terminate()
+            if process is not None and process.pid is not None:
                 process.join(timeout=0.1)
-            if process.is_alive():
-                process.terminate()
-        if process.pid is not None:
-            process.join(timeout=0.1)
-        receive.close()
-        transmit.close()
-    peak = max(peak, report.get("worker_peak_process_bytes", 0))
-    report.update(status=status, reason=reason, child_exitcode=process.exitcode,
-                  peak_process_bytes=peak, phase_wall_seconds=time.perf_counter() - began)
-    readable = report.pop("cprofile_text", "No completed cProfile pass; see profile.json for retained partial data.\n")
-    (directory / "cprofile.txt").write_text(readable, encoding="utf-8", newline="\n")
-    (directory / "profile.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n",
-        encoding="utf-8", newline="\n")
+            if receive is not None:
+                _drain_pipe(receive, report)
+        except Exception as exc:
+            report["cleanup_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        finally:
+            for connection in (receive, transmit):
+                if connection is not None:
+                    try:
+                        connection.close()
+                    except OSError:
+                        pass
+            peak = max(peak, report.get("worker_peak_process_bytes", 0))
+            report.update(status=status, reason=reason,
+                          child_exitcode=process.exitcode if process is not None else None,
+                          peak_process_bytes=peak,
+                          phase_wall_seconds=time.perf_counter() - began)
+            readable = report.pop(
+                "cprofile_text",
+                "No completed cProfile pass; see profile.json for retained partial data.\n")
+            # Preserve JSON first even if the optional human-readable write fails.
+            (directory / "profile.json").write_text(
+                json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n",
+                encoding="utf-8", newline="\n")
+            (directory / "cprofile.txt").write_text(
+                readable, encoding="utf-8", newline="\n")
     print(json.dumps({"phase": "profile", "status": status,
                       "seconds": report["phase_wall_seconds"],
                       "peak_process_bytes": peak}), flush=True)
