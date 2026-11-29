@@ -143,17 +143,22 @@ def train_one(data,seed,arm,lr,deadline,held=False,steps=STEPS):
         theta=last_finite.copy()
     training_seconds=time.perf_counter()-started
     mark=time.perf_counter()
-    train_ce,train_acc=metrics(theta,data.X[data.train],data.y[data.train])
-    final_dev_ce,final_dev_acc=metrics(theta,data.X[data.dev],data.y[data.dev])
-    counts["final_train_calls"]+=1;counts["final_train_examples"]+=len(data.train)
-    counts["dev_calls"]+=1;counts["dev_examples"]+=len(data.dev)
+    train_ce=train_acc=final_dev_ce=final_dev_acc=None
     final_test_ce=final_test_acc=target_test_ce=target_test_acc=None
-    if held:
-        final_test_ce,final_test_acc=metrics(theta,data.X[data.test],data.y[data.test])
-        counts["test_calls"]+=1;counts["test_examples"]+=len(data.test)
-        if target_theta is not None:
-            target_test_ce,target_test_acc=metrics(target_theta,data.X[data.test],data.y[data.test])
+    try:
+        train_ce,train_acc=metrics(theta,data.X[data.train],data.y[data.train])
+        final_dev_ce,final_dev_acc=metrics(theta,data.X[data.dev],data.y[data.dev])
+        counts["final_train_calls"]+=1;counts["final_train_examples"]+=len(data.train)
+        counts["dev_calls"]+=1;counts["dev_examples"]+=len(data.dev)
+        if held:
+            final_test_ce,final_test_acc=metrics(theta,data.X[data.test],data.y[data.test])
             counts["test_calls"]+=1;counts["test_examples"]+=len(data.test)
+            if target_theta is not None:
+                target_test_ce,target_test_acc=metrics(target_theta,data.X[data.test],data.y[data.test])
+                counts["test_calls"]+=1;counts["test_examples"]+=len(data.test)
+    except (ValueError,FloatingPointError,np.linalg.LinAlgError) as exc:
+        status="failed"
+        reason += " | final metrics: "+type(exc).__name__+": "+str(exc)
     timing["held_read_seconds"]=time.perf_counter()-mark
     peak=max(peak,memory_bytes())
     summary={"seed":seed,"arm":arm,"lr":lr,"status":status,"reason":reason,
