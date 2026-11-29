@@ -4,7 +4,7 @@ A small, dense NumPy research prototype for testing whether bounded structural
 modulation improves a curvature-based optimization step.
 
 The distribution is `geolip-prime-lens`; the import is `geolip.prime_lens`.
-This is a float64 toy optimizer and experiment runner, not a PyTorch optimizer
+This is a float64 NumPy optimizer and experiment runner, not a PyTorch optimizer
 or an established improvement on neural-network training.
 
 ## Windows toy status
@@ -13,7 +13,8 @@ The preregistered Windows screen is complete: 324 tuning, 90 held and 36 repeat
 runs. Lens passed the nonlinear toy gate against pure Adam selected within the
 registered six-rate grid. PrimeLens did not show a prime-specific benefit:
 it matched Nonprime's per-seed update counts and added cost relative to Lens.
-Classifier and miniature-LM progression remains stopped pending the evidence gates.
+A separately authorized classifier stage is complete below. Miniature-LM
+progression remains stopped.
 
 See [full results](reports/windows-v1/REPORT.md), [verification](VERIFICATION.md),
 and the [pinned Mac handoff](HANDOFF.md). The complete synthetic evidence,
@@ -23,12 +24,31 @@ physics evidence. All nonlinear arms selected the grid's upper learning-rate end
 
 ## Classifier stage
 
-A separate preregistered digits classifier stage now tests pure Adam, block
-Gauss-Newton/Fisher (Lens), PrimeLens, matched Nonprime, scrambled attachment and
-a scalar control. All 460 MLP parameters are trained. The v1 toy null remains
-recorded; no classifier result is implied before the new stage finishes.
-See [classifier design](docs/CLASSIFIER_DESIGN.md) and
+The preregistered digits stage completed 72 tuning, 30 held and 12 repeat runs,
+plus six synthetic timing runs. It tests pure Adam, block Gauss-Newton/Fisher
+(Lens), PrimeLens, matched Nonprime, scrambled attachment and a scalar control.
+All 460 MLP parameters are trained. All selected learning rates were interior
+to the common dev grid. All held/repeat runs completed and reached the dev target.
+
+| Arm | Median target updates | Median target time | Median test accuracy |
+| --- | ---: | ---: | ---: |
+| Adam | 70 | 24.92 ms | 94.17% |
+| Lens | 60 | 155.51 ms | 93.33% |
+| PrimeLens | 60 | 778.49 ms | 93.33% |
+| Nonprime | 60 | 770.83 ms | 93.33% |
+
+Neither Lens nor PrimeLens passed the registered classifier gate. Lens modestly
+reduced updates but cost more time and had worse held quality. PrimeLens matched
+Nonprime's target-update counts on every held seed. This is one small CPU MLP
+on a custom split of sklearn digits, not MNIST or general neural-network evidence.
+No miniature LM was run.
+
+See the [full classifier report](reports/classifiers-v2/REPORT.md),
+[Mac handoff](CLASSIFIER_HANDOFF.md), [verification](CLASSIFIER_VERIFICATION.md),
+[classifier design](docs/CLASSIFIER_DESIGN.md), and
 [protocol](protocols/2026-11-29-classifiers-v2.md).
+The [metrics archive](artifacts/classifiers-v2-metrics.zip) retains every trial
+and raw curve, including ten failed tuning trials. Trained checkpoints stay local.
 
 Reference setup uses Python 3.11 and requirements-classifiers.txt, followed by
 installing the package with --no-deps. The entry point is
@@ -174,9 +194,10 @@ bar. Prime-specific success additionally requires the registered control
 comparisons. A Lens-only win is a different result. Failed or unconverged
 baselines cannot supply a time-to-target speedup ratio.
 
-Classifier work requires supported nonlinear toy evidence and independent Mac
-replication; miniature language models require robust classifier evidence.
-Negative and inconclusive outcomes remain part of the result.
+The original staged plan required supported toys and Mac replication before
+classifiers. A subsequent explicit authorization allowed the documented classifier
+stage while independent toy replication proceeded. The classifier gates failed;
+miniature language models remain stopped. Negative outcomes remain recorded.
 
 See [precedents and mathematical scope](docs/PRECEDENTS.md) for the relationship
 to existing optimizers. Published large-model numbers are contextual unless
