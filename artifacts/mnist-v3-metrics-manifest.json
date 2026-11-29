@@ -1,0 +1,176 @@
+{
+  "archive": "mnist-v3-metrics.zip",
+  "bytes": 5560802,
+  "crc_verified": true,
+  "excluded": "All weights directories, parameter payloads, MNIST cache/data, and local checkpoint inventory.",
+  "file_count": 39,
+  "included_files": {
+    "results/mnist-v3-eval/completion.json": {
+      "bytes": 255,
+      "sha256": "5995678b3782a1258e0e66a84f799b5b9317d3ee54aa1a52251cf95ae6eecdeb"
+    },
+    "results/mnist-v3-eval/curves.csv.gz": {
+      "bytes": 42362,
+      "sha256": "08e7e2c9f1532cd83a48cce6d907b740b192aee858ab53d1747a813e3a79b2a1"
+    },
+    "results/mnist-v3-eval/environment.json": {
+      "bytes": 1658,
+      "sha256": "bb2fae809858503575236f0c1f16ea783239151242890cb0ddeba73b8635dc06"
+    },
+    "results/mnist-v3-eval/manifest.json": {
+      "bytes": 7641,
+      "sha256": "7816c916a46b34f4b930a7175e67b7f04197ce63498fff132902b951da936c76"
+    },
+    "results/mnist-v3-eval/model.json": {
+      "bytes": 433,
+      "sha256": "6974407015a328f0f009c0ab25d2577054ab9d3277f62cbbba2302a77c81cd8f"
+    },
+    "results/mnist-v3-eval/runs.jsonl": {
+      "bytes": 7068449,
+      "sha256": "437c05bcc774abb7474a02133b329e11418f0e0f7fe305900c1fd76825e32b97"
+    },
+    "results/mnist-v3-eval/split.json": {
+      "bytes": 723516,
+      "sha256": "3256db16a3622fbce6d7131521edad2ed8b4780b0b356b0b1c9de574c5c7ab5c"
+    },
+    "results/mnist-v3-eval/summary.json": {
+      "bytes": 1922950,
+      "sha256": "cc893af7890dc59074c6ff0ccb9893fb2bb8cb23e1dc3fada8a68abdc222d1f4"
+    },
+    "results/mnist-v3-eval/test-provenance.json": {
+      "bytes": 940,
+      "sha256": "981c63868eed8125424d7418ff9a3225577add4fc49b6f3e11e79fdd1280342b"
+    },
+    "results/mnist-v3-pilot/completion.json": {
+      "bytes": 257,
+      "sha256": "5da9c476f3576d2d7f1cb6532d959703bc81bf52cdc522e65df6f0c8c4caa7e0"
+    },
+    "results/mnist-v3-pilot/config.json": {
+      "bytes": 572,
+      "sha256": "14792f6974186ba92ad0b40c4651693c75db0798ca128fa0efa13f5e0440fa49"
+    },
+    "results/mnist-v3-pilot/curves.csv.gz": {
+      "bytes": 1331,
+      "sha256": "836ca7ae3bcefb8aa75d67da4a85e077ea9237f09c6293f1cf5b4b738c02ee39"
+    },
+    "results/mnist-v3-pilot/environment.json": {
+      "bytes": 1530,
+      "sha256": "c8e179c62f1dbfe123e2de262a16088151bda62b9461fd6289d1bcaa04eb504a"
+    },
+    "results/mnist-v3-pilot/manifest.json": {
+      "bytes": 3402,
+      "sha256": "38867e5190fb37dad7d49a0700f9e55a68c99391209c7a960a8d53a2ef5111ca"
+    },
+    "results/mnist-v3-pilot/model.json": {
+      "bytes": 431,
+      "sha256": "da15b294209fac043fbf442f042902f0817067d1d3c0b2587d0b17aa77389c28"
+    },
+    "results/mnist-v3-pilot/runs.jsonl": {
+      "bytes": 164314,
+      "sha256": "1375f211e2b196e959d9639f90a875be0a22814b9c5527bfb4ff6b2b77790b0b"
+    },
+    "results/mnist-v3-pilot/split.json": {
+      "bytes": 156395,
+      "sha256": "f6a2d001a0d1802c7a324adf197f92cefb78d54e1b30fdc9554cb3db9bbfb1b1"
+    },
+    "results/mnist-v3-pilot/summary.json": {
+      "bytes": 65727,
+      "sha256": "8580943d4b4e962b5ee166db696b7f202a1969cea27a8d17b587686ff71518f9"
+    },
+    "results/mnist-v3-profile-r2/cprofile.txt": {
+      "bytes": 2571,
+      "sha256": "3d6a2a13032fc26f91e7eae218e0af27219917d5954a51d1601e5d09392f2606"
+    },
+    "results/mnist-v3-profile-r2/profile.json": {
+      "bytes": 50256,
+      "sha256": "eed7ac23ec5c4c3254814bd45c8c4ca0f5880fc2599d9891992702e5c4e2dcb0"
+    },
+    "results/mnist-v3-profile/instrument-failure.json": {
+      "bytes": 521,
+      "sha256": "3546de303de91d56cfc7b9542391fc25dc57fe29541e0b23fde281cf51f67eb3"
+    },
+    "results/mnist-v3-repeat/completion.json": {
+      "bytes": 258,
+      "sha256": "3c746e39283feaaf03f8c1fdca028749ea3b130cd95dab6fefc5bb313137c5ef"
+    },
+    "results/mnist-v3-repeat/curves.csv.gz": {
+      "bytes": 14153,
+      "sha256": "d001deebed7a4c98e098d320830964bd7baffd03d6a85129a520932c514a43ff"
+    },
+    "results/mnist-v3-repeat/environment.json": {
+      "bytes": 1656,
+      "sha256": "2b80263e987eab44cf2b3c41e33fd059e84733310bd8cc3899bc14731921dd06"
+    },
+    "results/mnist-v3-repeat/manifest.json": {
+      "bytes": 3435,
+      "sha256": "b9b74180d9a502237c9a6130e316f084410efe31f229bef5a14a956e0cc9c8c8"
+    },
+    "results/mnist-v3-repeat/model.json": {
+      "bytes": 433,
+      "sha256": "6974407015a328f0f009c0ab25d2577054ab9d3277f62cbbba2302a77c81cd8f"
+    },
+    "results/mnist-v3-repeat/runs.jsonl": {
+      "bytes": 2827902,
+      "sha256": "2722c3458f05a3539de23da2e32fb325eb628afcabd4d797146fb1a6d2030440"
+    },
+    "results/mnist-v3-repeat/split.json": {
+      "bytes": 723516,
+      "sha256": "3256db16a3622fbce6d7131521edad2ed8b4780b0b356b0b1c9de574c5c7ab5c"
+    },
+    "results/mnist-v3-repeat/summary.json": {
+      "bytes": 769234,
+      "sha256": "77e895bc1720dcf016c32df5eb560d61a4a1e32c29abdf30363f961bbd2eea30"
+    },
+    "results/mnist-v3-repeat/test-provenance.json": {
+      "bytes": 940,
+      "sha256": "981c63868eed8125424d7418ff9a3225577add4fc49b6f3e11e79fdd1280342b"
+    },
+    "results/mnist-v3-tune/completion.json": {
+      "bytes": 358,
+      "sha256": "7d8eb2f4b95d4d39a4c6d5d8f226657c6871d2b4d05b4b54c460c7796ac2cda1"
+    },
+    "results/mnist-v3-tune/curves.csv.gz": {
+      "bytes": 102363,
+      "sha256": "db591d6a5e6dd692204a5a60001f594c763072a9859e54c0c5a9f09976abfd74"
+    },
+    "results/mnist-v3-tune/environment.json": {
+      "bytes": 1594,
+      "sha256": "ecc30b013de13ee937597dfb5958a7759d1fdee98d4e2337be9ae0f814f00ead"
+    },
+    "results/mnist-v3-tune/manifest.json": {
+      "bytes": 16760,
+      "sha256": "67624de680690a9a1334590a031ea41e149c2407ccb985e1c88d2e565aefb11c"
+    },
+    "results/mnist-v3-tune/model.json": {
+      "bytes": 433,
+      "sha256": "6974407015a328f0f009c0ab25d2577054ab9d3277f62cbbba2302a77c81cd8f"
+    },
+    "results/mnist-v3-tune/runs.jsonl": {
+      "bytes": 16982506,
+      "sha256": "c6c68890548f256730056903b9ffedad1655857fb9f54d5cb74afad658e93b7c"
+    },
+    "results/mnist-v3-tune/selected.json": {
+      "bytes": 1008,
+      "sha256": "a0d1cb5630f16c97b28c4a4ccefaa34d246fe84502ce930e30bb1ae4a50d3d66"
+    },
+    "results/mnist-v3-tune/split.json": {
+      "bytes": 723516,
+      "sha256": "3256db16a3622fbce6d7131521edad2ed8b4780b0b356b0b1c9de574c5c7ab5c"
+    },
+    "results/mnist-v3-tune/summary.json": {
+      "bytes": 4619650,
+      "sha256": "6715cc335db967a7540fdeb76711902bc72f5e5d7f31535f0cd51a7145482b09"
+    }
+  },
+  "note": "Original phase manifests retain hashes and paths for local-only weights; those payloads are intentionally absent from this public archive. Empty phase directories are retained, including the initial profile instrument failure if it contains no files.",
+  "phase_file_census": {
+    "mnist-v3-eval": 9,
+    "mnist-v3-pilot": 9,
+    "mnist-v3-profile": 1,
+    "mnist-v3-profile-r2": 2,
+    "mnist-v3-repeat": 9,
+    "mnist-v3-tune": 9
+  },
+  "sha256": "108bb5e6115b8e16120fd429357173b2f5356bd2ebb816308acab9ab57045486",
+  "source_bytes_verified": true
+}

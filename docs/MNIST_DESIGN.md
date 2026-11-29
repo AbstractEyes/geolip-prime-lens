@@ -8,8 +8,7 @@ The new namespace is geolip.prime_lens.mnist, with installed module entry point:
 
     python -I -m geolip.prime_lens.mnist.runner --help
 
-The root distribution metadata remains version0.2.0 because automated approval
-review blocked a version/console-script edit over v2-preservation concerns.
+The experimental build retains root distribution metadata version 0.2.0.
 Experimental MNIST wheels live under a separate mnist-v3 artifact directory and
 must be identified by immutable source and SHA-256, not version alone. Install
 them in a fresh environment; do not replace the published v2 wheel or Mac setup.
@@ -40,7 +39,8 @@ The official60,000 training IDX files have verified published MD5s and recorded
 SHA-256 values. Training/dev are54,000/6,000; official10,000test remains sealed
 until complete source/config/dev-selection validation. The pilot uses a declared
 6,000 training subset and only timing to choose a common full-bed horizon.
-No MNIST accuracy result is claimed at this code checkpoint.
+That initial code checkpoint preceded accuracy runs. The completed results and
+artifact hashes are now in MNIST_HANDOFF.md and reports/mnist-v3/REPORT.md.
 
 All trained states remain local. Public artifacts contain only code, protocol,
 metrics and hashes. No HF credentials or Hub writes are involved.

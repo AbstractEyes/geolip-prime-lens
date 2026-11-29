@@ -1,6 +1,6 @@
 # GeoLIP PrimeLens
 
-A small, dense NumPy research prototype for testing whether bounded structural
+A NumPy research prototype for testing whether bounded structural
 modulation improves a curvature-based optimization step.
 
 The distribution is `geolip-prime-lens`; the import is `geolip.prime_lens`.
@@ -56,6 +56,41 @@ geolip-prime-lens-classifiers (or python -m geolip.prime_lens.classifiers.runner
 Run pilot, tune, evaluate and repeat in separate new output directories; each
 command requires --source-sha, and held phases also require --selection.
 All trained checkpoints stay local under this stage's artifact boundary.
+
+## MNIST stage
+
+The MNIST v3 experiment is complete: official 60,000 training images split into
+54,000 train and 6,000 dev; the official 10,000-image test set stayed sealed until
+settings and source were locked. All 6,370 parameters of a 784 -> 8 tanh -> 10 MLP
+trained for 1,000 updates. All six arms selected LR 0.01 inside the common grid.
+
+| Arm | Held targets reached | Median test accuracy | Median training time |
+| --- | ---: | ---: | ---: |
+| Adam | 5/5 | 91.06% | 3.301 s |
+| Lens | 0/5 | 89.81% | 4.864 s |
+| PrimeLens | 0/5 | 89.81% | 11.416 s |
+| Nonprime | 0/5 | 89.81% | 11.509 s |
+
+Geometry target times are censored. The registered combined labels remain
+inconclusive because no paired target-time ratios exist; this is no support for
+a gain. Lens and PrimeLens also fail endpoint quality versus Adam. PrimeLens and
+Nonprime have identical test accuracies on every held seed.
+
+An exact probe-span representation reduced one 1,570-dimensional block action
+from 1.442 seconds dense to 3.326 milliseconds, with relative error about 2e-13.
+That 433x microbenchmark ratio is not a whole-training or optimizer gain.
+The measured profile supports representation changes before a full Rust rewrite.
+
+See the [MNIST report](reports/mnist-v3/REPORT.md),
+[profile](docs/MNIST_RUST_PROFILE.md), [verification](MNIST_VERIFICATION.md),
+and [Mac handoff](MNIST_HANDOFF.md). The [metrics archive](artifacts/mnist-v3-metrics.zip)
+excludes all trained weights and images. All 126 checkpoint files remain local.
+No miniature LM or Hub publication was performed.
+
+The installed entry point is
+python -I -m geolip.prime_lens.mnist.runner.
+Use a separate environment and the hash-pinned experimental wheel under
+artifacts/mnist-v3; it retains 0.2.0 package metadata. Preserve the v2 environment.
 
 ## Install and run
 
