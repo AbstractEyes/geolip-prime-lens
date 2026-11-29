@@ -7,6 +7,20 @@ The distribution is `geolip-prime-lens`; the import is `geolip.prime_lens`.
 This is a float64 toy optimizer and experiment runner, not a PyTorch optimizer
 or an established improvement on neural-network training.
 
+## Windows toy status
+
+The preregistered Windows screen is complete: 324 tuning, 90 held and 36 repeat
+runs. Lens passed the nonlinear toy gate against pure Adam selected within the
+registered six-rate grid. PrimeLens did not show a prime-specific benefit:
+it matched Nonprime's per-seed update counts and added cost relative to Lens.
+Classifier and miniature-LM progression remains stopped pending the evidence gates.
+
+See [full results](reports/windows-v1/REPORT.md), [verification](VERIFICATION.md),
+and the [pinned Mac handoff](HANDOFF.md). The complete synthetic evidence,
+including failed/budget-exhausted cases, is in [the archive](artifacts/windows-v1.zip).
+These measurements are a six-parameter NumPy toy result, not neural-network or
+physics evidence. All nonlinear arms selected the grid's upper learning-rate endpoint.
+
 ## Install and run
 
 Use a new environment so the tested dependencies and namespace are explicit:

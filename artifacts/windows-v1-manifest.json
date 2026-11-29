@@ -1,0 +1,31 @@
+{
+  "archive": "windows-v1.zip",
+  "sha256": "c980ee5a835e1794d652e9bcfbc687ecdae56f46795215b48d2c4b7e41638aea",
+  "archive_bytes": 14757036,
+  "uncompressed_bytes": 84646771,
+  "file_count": 22,
+  "files": {
+    "results/windows-v1-eval/completion.json": "668f3ec82477e138d0641fca530c755e71f72bbcf1ce59d990a92b1680c3da60",
+    "results/windows-v1-eval/curves.csv.gz": "3e87963fe466a384c7ada144abeffea2cbbc0928977a784ccf1db7fce04f1510",
+    "results/windows-v1-eval/environment.json": "f01c710c8050e652ec09b185a5af5e77463961835d100802ddededd53942b287",
+    "results/windows-v1-eval/manifest.json": "7d1f0a86e4c1e5c3d80ff6bd00c4db7cf19e3511f43a106373c19aaf3c578309",
+    "results/windows-v1-eval/problems.json": "ef5da06b8a80f45c7b4565d3a6dac5d5f97ebad61cb8fb16906481053c73025d",
+    "results/windows-v1-eval/runs.jsonl": "8c20b20a270726f25dd3b512608a571314e4fcbb818ba4f9a2160278c4a657a1",
+    "results/windows-v1-eval/summary.json": "2650343f0a6e63877d66f995d19c5fb33a68e5ebcdfedefe3ae3ed5c0d442526",
+    "results/windows-v1-repeat/completion.json": "5bb976dab0dac7f58b89ef1c0c04bdc0250e893100e2dfc7f38a9234971060cb",
+    "results/windows-v1-repeat/curves.csv.gz": "0a672338b685a00c2e98636f3e32b244d9306a2b71ba3e40a6083a60804b93c6",
+    "results/windows-v1-repeat/environment.json": "2d001bb780733c3c6286ac687db1265938e469850d2974f4af856758decca978",
+    "results/windows-v1-repeat/manifest.json": "649cfafbca3b89c89f7614f3908ad24c62a7c55c965e049e9f6471a789671b2b",
+    "results/windows-v1-repeat/problems.json": "75f949670ac2a600aceaaffd8b22a10d6432ded1c727fd7192d55950979b5f12",
+    "results/windows-v1-repeat/runs.jsonl": "f3644d01c2280a34a331436b2fc0df7fee8286c75cbd100b36448a5b5471e5db",
+    "results/windows-v1-repeat/summary.json": "54490e177b221cab392733cd0536ab8b2daae9b3aaf503a8cee8670b6ade091f",
+    "results/windows-v1-tune/completion.json": "da52a372e97c7f9cb3b2267310ea436fa3d3b5dbd1e1f366025e38a20de2b30a",
+    "results/windows-v1-tune/curves.csv.gz": "1eadee4e645508ce891c5a14e1f1069eb2b122936bc4fae76b0d8524db1c89e4",
+    "results/windows-v1-tune/environment.json": "405f2531d88cac15609ccf9e8f4b645af7e34135dd14783fa3349689ea1d9c2a",
+    "results/windows-v1-tune/manifest.json": "7ae6209cc499d1fb290c6e4016e8d1d07132dca8c610dc4a02497c5e945795d1",
+    "results/windows-v1-tune/problems.json": "c0bcb72430ab624b54c923d2037ef78aef485409885bece9242a71992b56a806",
+    "results/windows-v1-tune/runs.jsonl": "6a3d85708e56af59a9df78ef91b9c3adc161db6e417d533492aa7e7f38225fa8",
+    "results/windows-v1-tune/selected.json": "01aa783e31f9e69e9aa2194519ccb2ef4eb5171e52c5e4bd56af9c38bb34f1eb",
+    "results/windows-v1-tune/summary.json": "0150ab0cff8e373a541c46b82309b678e0cc3a7cda26f1639fdacdbe9117b57a"
+  }
+}
