@@ -21,6 +21,22 @@ including failed/budget-exhausted cases, is in [the archive](artifacts/windows-v
 These measurements are a six-parameter NumPy toy result, not neural-network or
 physics evidence. All nonlinear arms selected the grid's upper learning-rate endpoint.
 
+## Classifier stage
+
+A separate preregistered digits classifier stage now tests pure Adam, block
+Gauss-Newton/Fisher (Lens), PrimeLens, matched Nonprime, scrambled attachment and
+a scalar control. All 460 MLP parameters are trained. The v1 toy null remains
+recorded; no classifier result is implied before the new stage finishes.
+See [classifier design](docs/CLASSIFIER_DESIGN.md) and
+[protocol](protocols/2026-11-29-classifiers-v2.md).
+
+Reference setup uses Python 3.11 and requirements-classifiers.txt, followed by
+installing the package with --no-deps. The entry point is
+geolip-prime-lens-classifiers (or python -m geolip.prime_lens.classifiers.runner).
+Run pilot, tune, evaluate and repeat in separate new output directories; each
+command requires --source-sha, and held phases also require --selection.
+All trained checkpoints stay local under this stage's artifact boundary.
+
 ## Install and run
 
 Use a new environment so the tested dependencies and namespace are explicit:

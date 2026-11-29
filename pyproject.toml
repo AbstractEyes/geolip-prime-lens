@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geolip-prime-lens"
-version = "0.1.0"
+version = "0.2.0"
 description = "Bounded structural metric experiments in the shared GeoLIP namespace"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,9 +13,11 @@ dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 test = ["pytest>=8.0"]
+classifiers = ["scikit-learn>=1.5", "psutil>=5.9", "threadpoolctl>=3"]
 
 [project.scripts]
 geolip-prime-lens = "geolip.prime_lens.benchmark:main"
+geolip-prime-lens-classifiers = "geolip.prime_lens.classifiers.runner:main"
 
 [tool.setuptools.packages.find]
 include = ["geolip*"]
