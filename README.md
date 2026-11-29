@@ -1,0 +1,153 @@
+# GeoLIP PrimeLens
+
+A small, dense NumPy research prototype for testing whether bounded structural
+modulation improves a curvature-based optimization step.
+
+The distribution is `geolip-prime-lens`; the import is `geolip.prime_lens`.
+This is a float64 toy optimizer and experiment runner, not a PyTorch optimizer
+or an established improvement on neural-network training.
+
+## Install and run
+
+Use a new environment so the tested dependencies and namespace are explicit:
+
+```text
+python -m venv .venv
+# Activate .venv using your shell's usual activation command.
+python -m pip install -r requirements.txt
+python -m pip install --no-deps .
+python -m pytest tests -q
+python -m geolip.prime_lens --help
+```
+
+The console entry point is equivalent to the module entry point:
+
+```text
+geolip-prime-lens tune --out results/tune
+geolip-prime-lens evaluate --selection results/tune/selected.json --out results/eval
+geolip-prime-lens repeat --selection results/tune/selected.json --out results/repeat
+```
+
+Run these phases sequentially. Keep `selected.json` unchanged after tuning.
+Every output directory must be new; the runners refuse to overwrite evidence.
+Set BLAS/OpenMP thread counts to one before launching Python, as specified by the
+protocol. No GPU, model download, or Hub credential is needed for the toy screen.
+
+To build a wheel using the installed build dependencies:
+
+```text
+python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
+```
+
+A release check must install the resulting wheel in a fresh environment and run
+the CLI from outside the checkout. An editable import alone is insufficient.
+
+## GeoLIP integration
+
+The package follows the shared implicit namespace used by
+[modular-diffusion](https://github.com/AbstractEyes/modular-diffusion/blob/main/pyproject.toml)
+and [geolip-bytelex](https://github.com/AbstractEyes/geolip-bytelex/blob/main/pyproject.toml):
+
+```text
+geolip/
+    prime_lens/
+        __init__.py
+        __main__.py
+```
+
+There is deliberately no `geolip/__init__.py`. Setuptools discovers
+`geolip*` with `namespaces = true`; installing this distribution adds
+`geolip.prime_lens` without vendoring another GeoLIP package.
+
+A pre-existing regular package named `geolip` can hide namespace contributors
+located in separate source directories, especially with editable installs.
+Verify the required consumer imports together in the intended environment.
+The new package does not modify another distribution's namespace root.
+
+Namespace membership needs no umbrella repository edit. If the separate
+[geolip-svae umbrella](https://github.com/AbstractEyes/geolip-svae/blob/main/pyproject.toml)
+should install PrimeLens automatically, the additional change belongs in that
+repository's dependency list, using the verified source revision:
+
+```text
+geolip-prime-lens @ git+https://github.com/AbstractEyes/geolip-prime-lens.git@<immutable-source-SHA>
+```
+
+That optional umbrella change is separate from this package.
+
+## The mechanism
+
+Let `g` be the gradient in parameter coordinates and `B` a damped,
+bounded positive-definite curvature estimate. Lens uses `B^-1 g`.
+PrimeLens forms
+
+```text
+M = B^(1/2) exp(alpha S) B^(1/2)
+theta_next = theta - learning_rate * M^-1 g
+```
+
+Here `S` is symmetric, centered, and bounded. Alpha is 0.2 in the registered
+screen; alpha zero recovers Lens. Curvature and prime modulation have separate
+switches. Prime-log phases supply a clock, not loss curvature.
+
+For a consumer `z(theta)` with Jacobian `J`, each scalar output is a toy
+anchor. Its continuous crowding value is
+
+```text
+c_i = mean over j != i of exp(-(z_i-z_j)^2 / (2 * 0.5^2))
+u_i = J_i^T / max(norm(J_i), 1e-12)
+w_i = c_i * cos(0.2 * t * log(prime[id_i]) + phase[id_i])
+T = mean_i(w_i * u_i u_i^T)
+C = T - trace(T) * I / parameter_dimension
+S = C / max(Frobenius_norm(C), 1e-12)
+```
+
+The normalized pullback `u_i` is in parameter space. Stable IDs and phase
+assignments travel with anchors under relabeling; no consumer-space vector is
+injected directly into a differently sized parameter vector. Weights remain
+continuous and signed. There is no top-k selection, gradient clipping, or line
+search in this screen.
+
+Since `norm(S, 2) <= 1`,
+
+```text
+exp(-abs(alpha)) B <= M <= exp(abs(alpha)) B
+```
+
+in positive-semidefinite order. Therefore a finite SPD metric gives a strict
+descent direction for a nonzero gradient. It does not guarantee that an arbitrary
+finite learning rate decreases the loss. Centering also does not remove changes
+in effective step size; the experiment includes a scalar-step control.
+
+## What the experiments can establish
+
+The dated [protocol](protocols/2026-11-29-toys-v1.md) defines the seeds,
+learning-rate budget, stopping conditions, timing boundaries, failure records,
+and advancement gates before evaluation.
+
+The first task is a rotated ill-conditioned quadratic with an exact Hessian:
+an apparatus check, not a product advantage. The second is noiseless nonlinear
+least squares with `tanh(A theta)`, independently generated data, and
+Gauss-Newton geometry refreshed every five updates. Its normalized pullback
+directions are fixed away from saturation; it does not test a full Aleph
+consumer or changing normalized directions.
+
+The comparison includes tuned pure Adam, gradient descent, Lens, PrimeLens,
+matched nonprime phases, scrambled structure, a monotone response, a matched
+effective scalar step, and PrimeLens with curvature disabled. Matching nonprime
+phases preserves frequency range, mean, and squared norm; Frobenius amplitude
+matching does not imply identical modulation eigenvalues.
+
+A practical win requires at least 10% improvement in both updates and total time
+on at least four of five held seeds, exceeding the registered repeat/seed noise
+bar. Prime-specific success additionally requires the registered control
+comparisons. A Lens-only win is a different result. Failed or unconverged
+baselines cannot supply a time-to-target speedup ratio.
+
+Classifier work requires supported nonlinear toy evidence and independent Mac
+replication; miniature language models require robust classifier evidence.
+Negative and inconclusive outcomes remain part of the result.
+
+See [precedents and mathematical scope](docs/PRECEDENTS.md) for the relationship
+to existing optimizers. Published large-model numbers are contextual unless
+the workload and comparison are actually matched.

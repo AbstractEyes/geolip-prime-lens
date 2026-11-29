@@ -1,0 +1,5 @@
+# Exact Windows toy verification stack (Python 3.12.10).
+# Runtime floors live in pyproject.toml; no torch/CUDA dependency.
+numpy==2.5.3
+pytest==9.1.1
+setuptools==81.0.0

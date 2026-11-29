@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geolip-prime-lens"
+version = "0.1.0"
+description = "Bounded structural metric experiments in the shared GeoLIP namespace"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "AbstractPhil"}]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+geolip-prime-lens = "geolip.prime_lens.benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["geolip*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
